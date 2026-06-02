@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fazendinha</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { font-family: 'Nunito', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; }
+    .fade-in-delay-1 { animation-delay: 0.2s; }
+    .fade-in-delay-2 { animation-delay: 0.4s; }
+    .fade-in-delay-3 { animation-delay: 0.6s; }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+    @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+    .quiz-option:hover { transform: scale(1.02); }
+    .quiz-option { transition: all 0.3s ease; }
+    .leaf-pattern { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-5 10-15 15-25 20 10 5 20 0 25-10 5 10 15 15 25 10-10-5-20-10-25-20z' fill='%2390c97222' /%3E%3C/svg%3E"); }
+    .interactive-emoji { cursor: pointer; transition: all 0.2s ease; display: inline-block; }
+    .interactive-emoji:hover { filter: brightness(1.2); }
+    .interactive-emoji.animate-bounce { animation: bounce 0.5s ease-in-out; }
+    .interactive-emoji.animate-wiggle { animation: wiggle 0.5s ease-in-out; }
+    .card-interactive { transition: all 0.3s ease; }
+    .card-interactive:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(22, 163, 74, 0.15); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full overflow-auto bg-green-50">
+  <div id="app" class="w-full min-h-full">
+   <!-- Nav -->
+   <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-2">
+      <span class="text-3xl">🌱</span> <span id="nav-title" class="font-display text-2xl text-green-800">Fazendinha</span>
+     </div>
+     <div class="hidden md:flex gap-6 text-green-700 font-semibold text-sm">
+      <a href="#sobre" class="hover:text-green-900 transition">Sobre</a> <a href="#pilares" class="hover:text-green-900 transition">Pilares</a> <a href="#indicadores" class="hover:text-green-900 transition">Indicadores</a> <a href="#quiz" class="hover:text-green-900 transition">Quiz</a>
+     </div>
+    </div>
+   </nav><!-- Hero -->
+   <section class="leaf-pattern relative py-20 md:py-32 px-4 text-center">
+    <div class="max-w-3xl mx-auto fade-in">
+     <h1 id="hero-title" class="font-display text-4xl md:text-6xl text-green-900 leading-tight mb-4">Fazendinha</h1>
+     <p id="hero-subtitle" class="text-xl md:text-2xl text-green-700 font-semibold mb-2">Agro Forte, Futuro Sustentável</p>
+     <p class="text-green-600 text-lg max-w-xl mx-auto mt-4">Equilíbrio sustentável entre produção agropecuária e preservação do meio ambiente para as futuras gerações.</p><a href="#quiz" class="inline-block mt-8 bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-3 rounded-full shadow-lg transition transform hover:scale-105">Testar meus conhecimentos 🧠</a>
+    </div>
+   </section><!-- Sobre -->
+   <section id="sobre" class="py-16 px-4 bg-white">
+    <div class="max-w-4xl mx-auto fade-in fade-in-delay-1">
+     <h2 class="font-display text-3xl text-green-900 text-center mb-8">Sobre Agropecuária Sustentável</h2>
+     <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="text-green-800 space-y-4 leading-relaxed">
+       <p>A agropecuária sustentável busca produzir alimentos de forma eficiente, respeitando os limites do meio ambiente. É possível alimentar o mundo sem destruir nossos recursos naturais.</p>
+       <p>O Brasil, como potência agrícola mundial, tem papel fundamental na construção desse futuro — unindo tecnologia, manejo responsável e consciência ambiental.</p>
+      </div>
+      <div class="text-center text-8xl flex justify-center gap-4">
+       <span class="interactive-emoji" id="emoji-wheat" title="Clique para som">🌾</span> <span class="interactive-emoji" id="emoji-cow" title="Clique para som">🐄</span> <span class="interactive-emoji" id="emoji-tree" title="Clique para som">🌳</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Pilares -->
+   <section id="pilares" class="py-16 px-4 bg-green-100/50">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="font-display text-3xl text-green-900 text-center mb-12">Pilares da Sustentabilidade no Agro</h2>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-md fade-in fade-in-delay-1 text-center card-interactive cursor-pointer hover:shadow-lg" id="card-preservation" title="Clique para mais!">
+       <div class="text-5xl mb-4 interactive-emoji" id="emoji-leaf">
+        🌿
+       </div>
+       <h3 class="font-bold text-green-800 text-lg mb-2">Preservação Ambiental</h3>
+       <p class="text-green-600 text-sm">Proteção de nascentes, matas ciliares e uso responsável do solo para manter a biodiversidade.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-md fade-in fade-in-delay-2 text-center card-interactive cursor-pointer hover:shadow-lg" id="card-technology" title="Clique para mais!">
+       <div class="text-5xl mb-4 interactive-emoji" id="emoji-tractor">
+        🚜
+       </div>
+       <h3 class="font-bold text-green-800 text-lg mb-2">Tecnologia no Campo</h3>
+       <p class="text-green-600 text-sm">Agricultura de precisão, drones e sistemas inteligentes para produzir mais com menos impacto.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-md fade-in fade-in-delay-3 text-center card-interactive cursor-pointer hover:shadow-lg" id="card-circular" title="Clique para mais!">
+       <div class="text-5xl mb-4 interactive-emoji" id="emoji-recycle">
+        ♻️
+       </div>
+       <h3 class="font-bold text-green-800 text-lg mb-2">Economia Circular</h3>
+       <p class="text-green-600 text-sm">Reaproveitamento de resíduos, compostagem e integração lavoura-pecuária-floresta (ILPF).</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Indicadores e Pesquisas -->
+   <section id="indicadores" class="py-16 px-4 bg-green-50">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="font-display text-3xl text-green-900 text-center mb-12">Indicadores e Pesquisas</h2>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Gráfico 1 -->
+      <div class="bg-white rounded-2xl p-6 shadow-md">
+       <h3 class="font-bold text-green-800 text-lg mb-4">Adoção de Práticas Sustentáveis (%) 📊</h3>
+       <div class="space-y-3">
+        <div>
+         <div class="flex justify-between text-sm mb-1">
+          <span class="text-green-700 font-semibold">Plantio Direto</span><span class="text-green-800 font-bold">78%</span>
+         </div>
+         <div class="w-full bg-green-100 rounded-full h-3">
+          <div class="bg-green-600 h-3 rounded-full" style="width:78%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-1">
+          <span class="text-green-700 font-semibold">Rotação de Culturas</span><span class="text-green-800 font-bold">62%</span>
+         </div>
+         <div class="w-full bg-green-100 rounded-full h-3">
+          <div class="bg-green-600 h-3 rounded-full" style="width:62%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-1">
+          <span class="text-green-700 font-semibold">Conservação de Matas</span><span class="text-green-800 font-bold">71%</span>
+         </div>
+         <div class="w-full bg-green-100 rounded-full h-3">
+          <div class="bg-green-600 h-3 rounded-full" style="width:71%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-1">
+          <span class="text-green-700 font-semibold">Agricultura de Precisão</span><span class="text-green-800 font-bold">45%</span>
+         </div>
+         <div class="w-full bg-green-100 rounded-full h-3">
+          <div class="bg-green-600 h-3 rounded-full" style="width:45%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-1">
+          <span class="text-green-700 font-semibold">ILPF (Integração)</span><span class="text-green-800 font-bold">38%</span>
+         </div>
+         <div class="w-full bg-green-100 rounded-full h-3">
+          <div class="bg-green-600 h-3 rounded-full" style="width:38%"></div>
+         </div>
+        </div>
+       </div>
+       <p class="text-xs text-green-600 mt-4 italic">Fonte: Pesquisa Agropecuária Brasileira 2024</p>
+      </div><!-- Gráfico 2 -->
+      <div class="bg-white rounded-2xl p-6 shadow-md">
+       <h3 class="font-bold text-green-800 text-lg mb-4">Impacto Ambiental da Sustentabilidade 🌍</h3>
+       <div class="space-y-4">
+        <div class="text-center">
+         <div class="text-4xl font-bold text-green-600 mb-1">
+          45%
+         </div>
+         <p class="text-sm text-green-700">Redução de Emissões de Carbono</p>
+         <p class="text-xs text-green-600 mt-1">Com práticas sustentáveis implementadas</p>
+        </div>
+        <hr class="border-green-200">
+        <div class="text-center">
+         <div class="text-4xl font-bold text-green-600 mb-1">
+          60%
+         </div>
+         <p class="text-sm text-green-700">Menor Uso de Água</p>
+         <p class="text-xs text-green-600 mt-1">Em sistemas de irrigação inteligente</p>
+        </div>
+        <hr class="border-green-200">
+        <div class="text-center">
+         <div class="text-4xl font-bold text-green-600 mb-1">
+          3x
+         </div>
+         <p class="text-sm text-green-700">Mais Produtivo que Monocultura</p>
+         <p class="text-xs text-green-600 mt-1">Sistemas em rotação de culturas</p>
+        </div>
+       </div>
+       <p class="text-xs text-green-600 mt-4 italic">Fonte: Embrapa - Pesquisa Agropecuária</p>
+      </div><!-- Gráfico 3 -->
+      <div class="bg-white rounded-2xl p-6 shadow-md md:col-span-2">
+       <h3 class="font-bold text-green-800 text-lg mb-6">Evolução da Sustentabilidade no Agro Brasil (2010-2024) 📈</h3>
+       <div class="flex items-end justify-around gap-2 h-48 px-2">
+        <div class="flex flex-col items-center">
+         <div class="w-12 bg-gradient-to-b from-green-300 to-green-500 rounded-t-lg" style="height:40px"></div>
+         <p class="text-xs font-semibold text-green-800 mt-2 text-center">2010<br>
+           25%</p>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 bg-gradient-to-b from-green-300 to-green-500 rounded-t-lg" style="height:60px"></div>
+         <p class="text-xs font-semibold text-green-800 mt-2 text-center">2013<br>
+           38%</p>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 bg-gradient-to-b from-green-300 to-green-500 rounded-t-lg" style="height:80px"></div>
+         <p class="text-xs font-semibold text-green-800 mt-2 text-center">2016<br>
+           52%</p>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 bg-gradient-to-b from-green-300 to-green-500 rounded-t-lg" style="height:120px"></div>
+         <p class="text-xs font-semibold text-green-800 mt-2 text-center">2019<br>
+           68%</p>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 bg-gradient-to-b from-green-300 to-green-500 rounded-t-lg" style="height:150px"></div>
+         <p class="text-xs font-semibold text-green-800 mt-2 text-center">2022<br>
+           82%</p>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 bg-gradient-to-b from-green-300 to-green-500 rounded-t-lg" style="height:170px"></div>
+         <p class="text-xs font-semibold text-green-800 mt-2 text-center">2024<br>
+           91%</p>
+        </div>
+       </div>
+       <p class="text-xs text-green-600 mt-6 italic text-center">% de propriedades rurais com pelo menos uma prática sustentável implementada</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Quiz -->
+   <section id="quiz" class="py-16 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+     <h2 class="font-display text-3xl text-green-900 text-center mb-4">Quiz Informativo 🧠</h2>
+     <p class="text-green-600 text-center mb-8">Teste seus conhecimentos sobre agropecuária sustentável!</p>
+     <div id="quiz-container" class="bg-green-50 rounded-2xl p-6 md:p-8 shadow-lg"></div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-green-900 text-green-200 text-center py-8 px-4">
+    <p class="text-lg font-semibold">🌱 Fazendinha — Agro Forte, Futuro Sustentável</p>
+    <p class="text-sm mt-2 opacity-70">Produzir com responsabilidade é cuidar do amanhã.</p>
+   </footer>
+  </div>
+  <script>
+    // Função auxiliar para animar emojis
+    function animateEmoji(element, animClass) {
+      element.classList.add(animClass);
+      setTimeout(() => element.classList.remove(animClass), 500);
+    }
+
+    // Função para criar sons realistas com Web Audio API
+    function playCowMoo() {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(100, audioContext.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(80, audioContext.currentTime + 0.4);
+      osc.frequency.exponentialRampToValueAtTime(120, audioContext.currentTime + 0.8);
+      gain.gain.setValueAtTime(0.25, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+      osc.start(audioContext.currentTime);
+      osc.stop(audioContext.currentTime + 1);
+    }
+
+    function playWheatWind() {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const noise = audioContext.createBufferSource();
+      const buffer = audioContext.createBuffer(1, audioContext.sampleRate * 0.3, audioContext.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < buffer.length; i++) data[i] = Math.random() * 2 - 1;
+      noise.buffer = buffer;
+      const filter = audioContext.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 3000;
+      const gain = audioContext.createGain();
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioContext.destination);
+      gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+      noise.start(audioContext.currentTime);
+      noise.stop(audioContext.currentTime + 0.3);
+    }
+
+    function playTreeBird() {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      for (let i = 0; i < 3; i++) {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.type = 'sine';
+        const startTime = audioContext.currentTime + (i * 0.15);
+        osc.frequency.setValueAtTime(800 - (i * 100), startTime);
+        osc.frequency.exponentialRampToValueAtTime(600 - (i * 80), startTime + 0.15);
+        gain.gain.setValueAtTime(0.12, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.15);
+        osc.start(startTime);
+        osc.stop(startTime + 0.15);
+      }
+    }
+
+    function playTractorEngine() {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      for (let i = 0; i < 2; i++) {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.type = 'square';
+        const startTime = audioContext.currentTime + (i * 0.1);
+        osc.frequency.setValueAtTime(150 + (i * 50), startTime);
+        gain.gain.setValueAtTime(0.15, startTime);
+        gain.gain.linearRampToValueAtTime(0.2, startTime + 0.08);
+        gain.gain.linearRampToValueAtTime(0.01, startTime + 0.3);
+        osc.start(startTime);
+        osc.stop(startTime + 0.3);
+      }
+    }
+
+    function playLeafRustle() {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const noise = audioContext.createBufferSource();
+      const buffer = audioContext.createBuffer(1, audioContext.sampleRate * 0.2, audioContext.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < buffer.length; i++) data[i] = Math.random() * 2 - 1;
+      noise.buffer = buffer;
+      const filter = audioContext.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 2500;
+      const gain = audioContext.createGain();
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioContext.destination);
+      gain.gain.setValueAtTime(0.1, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+      noise.start(audioContext.currentTime);
+      noise.stop(audioContext.currentTime + 0.2);
+    }
+
+    function playRecycleChime() {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      for (let i = 0; i < 2; i++) {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.type = 'sine';
+        const freq = [800, 1000][i];
+        const startTime = audioContext.currentTime + (i * 0.1);
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.15, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.3);
+        osc.start(startTime);
+        osc.stop(startTime + 0.3);
+      }
+    }
+
+    // Sons dos emojis
+    document.getElementById('emoji-cow').addEventListener('click', function() {
+      animateEmoji(this, 'animate-bounce');
+      playCowMoo();
+    });
+
+    document.getElementById('emoji-wheat').addEventListener('click', function() {
+      animateEmoji(this, 'animate-wiggle');
+      playWheatWind();
+    });
+
+    document.getElementById('emoji-tree').addEventListener('click', function() {
+      animateEmoji(this, 'animate-bounce');
+      playTreeBird();
+    });
+
+    // Animações nos pilares
+    document.getElementById('emoji-leaf').addEventListener('click', function() {
+      animateEmoji(this, 'animate-wiggle');
+      playLeafRustle();
+    });
+
+    document.getElementById('emoji-tractor').addEventListener('click', function() {
+      animateEmoji(this, 'animate-bounce');
+      playTractorEngine();
+    });
+
+    document.getElementById('emoji-recycle').addEventListener('click', function() {
+      animateEmoji(this, 'animate-bounce');
+      playRecycleChime();
+    });
+
+    // Animações nos cards dos pilares com sons
+    document.getElementById('card-preservation').addEventListener('click', function() {
+      const emoji = this.querySelector('.interactive-emoji');
+      animateEmoji(emoji, 'animate-wiggle');
+      playLeafRustle();
+    });
+
+    document.getElementById('card-technology').addEventListener('click', function() {
+      const emoji = this.querySelector('.interactive-emoji');
+      animateEmoji(emoji, 'animate-bounce');
+      playTractorEngine();
+    });
+
+    document.getElementById('card-circular').addEventListener('click', function() {
+      const emoji = this.querySelector('.interactive-emoji');
+      animateEmoji(emoji, 'animate-bounce');
+      playRecycleChime();
+    });
+  </script> const defaultConfig = { site_title: 'Fazendinha', hero_subtitle: 'Agro Forte, Futuro Sustentável', background_color: '#f0fdf4', surface_color: '#ffffff', text_color: '#14532d', primary_action_color: '#16a34a', secondary_action_color: '#166534', font_family: 'Nunito', font_size: 16 }; function applyConfig(config) { document.getElementById('nav-title').textContent = config.site_title || defaultConfig.site_title; document.getElementById('hero-title').textContent = config.site_title || defaultConfig.site_title; document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle; document.body.style.fontFamily = `${config.font_family || defaultConfig.font_family}, sans-serif`; } window.elementSdk.init({ defaultConfig, onConfigChange: async (config) =&gt; applyConfig(config), mapToCapabilities: (config) =&gt; ({ recolorables: [ { get: () =&gt; config.background_color || defaultConfig.background_color, set: (v) =&gt; { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } }, { get: () =&gt; config.surface_color || defaultConfig.surface_color, set: (v) =&gt; { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } }, { get: () =&gt; config.text_color || defaultConfig.text_color, set: (v) =&gt; { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } }, { get: () =&gt; config.primary_action_color || defaultConfig.primary_action_color, set: (v) =&gt; { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } }, { get: () =&gt; config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) =&gt; { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } } ], borderables: [], fontEditable: { get: () =&gt; config.font_family || defaultConfig.font_family, set: (v) =&gt; { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } }, fontSizeable: { get: () =&gt; config.font_size || defaultConfig.font_size, set: (v) =&gt; { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } } }), mapToEditPanelValues: (config) =&gt; new Map([ ['site_title', config.site_title || defaultConfig.site_title], ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle] ]) }); // Quiz Logic const questions = [ { q: "O que significa ILPF na agropecuária?", options: ["Integração Lavoura-Pecuária-Floresta", "Instituto de Legislação da Produção Florestal", "Irrigação Lateral de Pastagem Fixa", "Índice de Lucro por Fazenda"], correct: 0, info: "ILPF é um sistema que integra atividades agrícolas, pecuárias e florestais na mesma área, aumentando a produtividade e sustentabilidade." }, { q: "Qual prática ajuda a evitar a erosão do solo?", options: ["Queimadas", "Plantio direto", "Monocultura intensiva", "Desmatamento"], correct: 1, info: "O plantio direto mantém a cobertura vegetal sobre o solo, protegendo-o da erosão causada pela chuva e vento." }, { q: "O que é agricultura de precisão?", options: ["Plantar em linhas retas", "Usar tecnologia para otimizar a produção", "Agricultura feita apenas com mão de obra humana", "Produzir apenas produtos orgânicos"], correct: 1, info: "Agricultura de precisão usa GPS, sensores e drones para aplicar insumos na dose certa, no lugar certo, reduzindo desperdícios." }, { q: "Qual a importância das matas ciliares?", options: ["Servem apenas como paisagem", "Protegem os cursos d'água e a biodiversidade", "Atrapalham a produção agrícola", "Não têm função ecológica"], correct: 1, info: "Matas ciliares filtram poluentes, evitam assoreamento dos rios e servem de abrigo para a fauna silvestre." }, { q: "O que é rotação de culturas?", options: ["Trocar de fazenda todo ano", "Alternar diferentes cultivos na mesma área", "Plantar apenas no verão", "Usar só sementes importadas"], correct: 1, info: "A rotação de culturas melhora a fertilidade do solo, quebra ciclos de pragas e reduz a dependência de agroquímicos." } ]; let currentQ = 0, score = 0, answered = false; function renderQuiz() { const container = document.getElementById('quiz-container'); if (currentQ &gt;= questions.length) { const pct = Math.round((score / questions.length) * 100); container.innerHTML = ` 
+  <div class="text-center">
+   <div class="text-6xl mb-4">
+    ${pct &gt;= 80 ? '🏆' : pct &gt;= 60 ? '👏' : '📚'}
+   </div>
+   <h3 class="text-2xl font-bold text-green-900 mb-2">Resultado: ${score}/${questions.length}</h3>
+   <p class="text-green-700 mb-6">${pct &gt;= 80 ? 'Excelente! Você é um expert em agro sustentável!' : pct &gt;= 60 ? 'Muito bem! Você tem bons conhecimentos!' : 'Continue aprendendo sobre sustentabilidade no agro!'}</p><button onclick="currentQ=0;score=0;answered=false;renderQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-2 rounded-full transition">Jogar novamente</button>
+  </div>`; return; } const q = questions[currentQ]; container.innerHTML = ` 
+  <div class="mb-4 flex justify-between items-center">
+   <span class="text-sm font-semibold text-green-600">Pergunta ${currentQ + 1}/${questions.length}</span> <span class="text-sm font-semibold text-green-800">Pontos: ${score}</span>
+  </div>
+  <div class="w-full bg-green-200 rounded-full h-2 mb-6">
+   <div class="bg-green-600 h-2 rounded-full transition-all" style="width:${((currentQ) / questions.length) * 100}%"></div>
+  </div>
+  <h3 class="text-lg font-bold text-green-900 mb-5">${q.q}</h3>
+  <div class="space-y-3" id="options">
+   ${q.options.map((opt, i) =&gt; `<button class="quiz-option w-full text-left p-4 rounded-xl border-2 border-green-200 bg-white hover:border-green-500 font-semibold text-green-800" data-idx="${i}">${opt}</button>`).join('')}
+  </div>
+  <div id="feedback" class="mt-4 hidden rounded-xl p-4 text-sm"></div><button id="next-btn" class="hidden mt-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-2 rounded-full transition w-full">Próxima →</button>`; document.querySelectorAll('.quiz-option').forEach(btn =&gt; { btn.addEventListener('click', () =&gt; { if (answered) return; answered = true; const idx = parseInt(btn.dataset.idx); const correct = idx === q.correct; if (correct) score++; document.querySelectorAll('.quiz-option').forEach((b, i) =&gt; { if (i === q.correct) b.classList.add('border-green-500', 'bg-green-100'); else if (i === idx &amp;&amp; !correct) b.classList.add('border-red-400', 'bg-red-50'); b.classList.add('pointer-events-none'); }); const fb = document.getElementById('feedback'); fb.classList.remove('hidden'); fb.className = `mt-4 rounded-xl p-4 text-sm ${correct ? 'bg-green-100 text-green-800' : 'bg-amber-50 text-amber-800'}`; fb.innerHTML = `<strong>${correct ? '✅ Correto!' : '❌ Incorreto!'}</strong> ${q.info}`; document.getElementById('next-btn').classList.remove('hidden'); }); }); document.getElementById('next-btn')?.addEventListener('click', () =&gt; { currentQ++; answered = false; renderQuiz(); }); } renderQuiz(); lucide.createIcons();
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0572b069b0fc700',t:'MTc4MDQxMDc1Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
